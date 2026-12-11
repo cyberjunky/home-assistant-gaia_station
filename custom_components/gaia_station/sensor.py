@@ -13,14 +13,13 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
-    CONCENTRATION_MICROGRAMS_PER_CUBIC_METER,
-    CONCENTRATION_PARTS_PER_MILLION,
-    PERCENTAGE,
     EntityCategory,
     UnitOfElectricPotential,
     UnitOfInformation,
     UnitOfTemperature,
     UnitOfTime,
+    UnitOfDensity,
+    UnitOfRatio,
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -47,7 +46,7 @@ ROLLING_PM_SENSORS: tuple[GaiaStationSensorEntityDescription, ...] = (
     GaiaStationSensorEntityDescription(
         key="rolling_pm25_latest",
         name="PM2.5 Rolling",
-        native_unit_of_measurement=CONCENTRATION_MICROGRAMS_PER_CUBIC_METER,
+        native_unit_of_measurement=UnitOfDensity.MICROGRAMS_PER_CUBIC_METER,
         device_class=SensorDeviceClass.PM25,
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: data.get("rolling_pm25_latest"),
@@ -56,7 +55,7 @@ ROLLING_PM_SENSORS: tuple[GaiaStationSensorEntityDescription, ...] = (
     GaiaStationSensorEntityDescription(
         key="rolling_pm25_mean",
         name="PM2.5 Rolling Mean",
-        native_unit_of_measurement=CONCENTRATION_MICROGRAMS_PER_CUBIC_METER,
+        native_unit_of_measurement=UnitOfDensity.MICROGRAMS_PER_CUBIC_METER,
         device_class=SensorDeviceClass.PM25,
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: data.get("rolling_pm25_mean"),
@@ -66,7 +65,7 @@ ROLLING_PM_SENSORS: tuple[GaiaStationSensorEntityDescription, ...] = (
     GaiaStationSensorEntityDescription(
         key="rolling_pm1_latest",
         name="PM1.0 Rolling",
-        native_unit_of_measurement=CONCENTRATION_MICROGRAMS_PER_CUBIC_METER,
+        native_unit_of_measurement=UnitOfDensity.MICROGRAMS_PER_CUBIC_METER,
         device_class=SensorDeviceClass.PM1,
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: data.get("rolling_pm1_latest"),
@@ -75,7 +74,7 @@ ROLLING_PM_SENSORS: tuple[GaiaStationSensorEntityDescription, ...] = (
     GaiaStationSensorEntityDescription(
         key="rolling_pm1_mean",
         name="PM1.0 Rolling Mean",
-        native_unit_of_measurement=CONCENTRATION_MICROGRAMS_PER_CUBIC_METER,
+        native_unit_of_measurement=UnitOfDensity.MICROGRAMS_PER_CUBIC_METER,
         device_class=SensorDeviceClass.PM1,
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: data.get("rolling_pm1_mean"),
@@ -85,7 +84,7 @@ ROLLING_PM_SENSORS: tuple[GaiaStationSensorEntityDescription, ...] = (
     GaiaStationSensorEntityDescription(
         key="rolling_pm10_latest",
         name="PM10 Rolling",
-        native_unit_of_measurement=CONCENTRATION_MICROGRAMS_PER_CUBIC_METER,
+        native_unit_of_measurement=UnitOfDensity.MICROGRAMS_PER_CUBIC_METER,
         device_class=SensorDeviceClass.PM10,
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: data.get("rolling_pm10_latest"),
@@ -94,7 +93,7 @@ ROLLING_PM_SENSORS: tuple[GaiaStationSensorEntityDescription, ...] = (
     GaiaStationSensorEntityDescription(
         key="rolling_pm10_mean",
         name="PM10 Rolling Mean",
-        native_unit_of_measurement=CONCENTRATION_MICROGRAMS_PER_CUBIC_METER,
+        native_unit_of_measurement=UnitOfDensity.MICROGRAMS_PER_CUBIC_METER,
         device_class=SensorDeviceClass.PM10,
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: data.get("rolling_pm10_mean"),
@@ -106,7 +105,7 @@ CO2_SENSORS: tuple[GaiaStationSensorEntityDescription, ...] = (
     GaiaStationSensorEntityDescription(
         key="co2_latest",
         name="CO₂",
-        native_unit_of_measurement=CONCENTRATION_PARTS_PER_MILLION,
+        native_unit_of_measurement=UnitOfRatio.PARTS_PER_MILLION,
         device_class=SensorDeviceClass.CO2,
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: data.get("co2_latest"),
@@ -115,7 +114,7 @@ CO2_SENSORS: tuple[GaiaStationSensorEntityDescription, ...] = (
     GaiaStationSensorEntityDescription(
         key="co2_mean",
         name="CO₂ Mean",
-        native_unit_of_measurement=CONCENTRATION_PARTS_PER_MILLION,
+        native_unit_of_measurement=UnitOfRatio.PARTS_PER_MILLION,
         device_class=SensorDeviceClass.CO2,
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: data.get("co2_mean"),
@@ -124,7 +123,7 @@ CO2_SENSORS: tuple[GaiaStationSensorEntityDescription, ...] = (
     GaiaStationSensorEntityDescription(
         key="co2_min",
         name="CO₂ Min",
-        native_unit_of_measurement=CONCENTRATION_PARTS_PER_MILLION,
+        native_unit_of_measurement=UnitOfRatio.PARTS_PER_MILLION,
         device_class=SensorDeviceClass.CO2,
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: data.get("co2_min"),
@@ -133,7 +132,7 @@ CO2_SENSORS: tuple[GaiaStationSensorEntityDescription, ...] = (
     GaiaStationSensorEntityDescription(
         key="co2_max",
         name="CO₂ Max",
-        native_unit_of_measurement=CONCENTRATION_PARTS_PER_MILLION,
+        native_unit_of_measurement=UnitOfRatio.PARTS_PER_MILLION,
         device_class=SensorDeviceClass.CO2,
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: data.get("co2_max"),
@@ -142,7 +141,7 @@ CO2_SENSORS: tuple[GaiaStationSensorEntityDescription, ...] = (
     GaiaStationSensorEntityDescription(
         key="co2_median",
         name="CO₂ Median",
-        native_unit_of_measurement=CONCENTRATION_PARTS_PER_MILLION,
+        native_unit_of_measurement=UnitOfRatio.PARTS_PER_MILLION,
         device_class=SensorDeviceClass.CO2,
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: data.get("co2_median"),
@@ -163,7 +162,7 @@ MET_SENSORS: tuple[GaiaStationSensorEntityDescription, ...] = (
     GaiaStationSensorEntityDescription(
         key="humidity_latest",
         name="Humidity",
-        native_unit_of_measurement=PERCENTAGE,
+        native_unit_of_measurement=UnitOfRatio.PERCENTAGE,
         device_class=SensorDeviceClass.HUMIDITY,
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: data.get("humidity_latest"),
@@ -272,7 +271,7 @@ def _build_dynamic_pms_sensors(
                     GaiaStationSensorEntityDescription(
                         key=key,
                         name=f"{group_label} {pm_label}{stat_label}",
-                        native_unit_of_measurement=CONCENTRATION_MICROGRAMS_PER_CUBIC_METER,
+                        native_unit_of_measurement=UnitOfDensity.MICROGRAMS_PER_CUBIC_METER,
                         device_class=device_class,
                         state_class=SensorStateClass.MEASUREMENT,
                         value_fn=_value_getter(key),
