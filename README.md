@@ -67,16 +67,12 @@ All sensors are created automatically based on what data your specific station m
 
 ### HACS (Recommended)
 
-This integration is not yet in the default HACS repository. You need to add it as a custom repository first:
-
 1. Install [HACS](https://hacs.xyz) if not already installed
 2. Open HACS in Home Assistant
-3. Click the **⋮** menu (top right) → **Custom repositories**
-4. Add `https://github.com/cyberjunky/home-assistant-gaia_station` with category **Integration**
-5. Search for "GAIA Station" in HACS
-6. Click **Download**
-7. Restart Home Assistant
-8. Add via Settings → Devices & Services
+3. Search for **GAIA Station**
+4. Click **Download**
+5. Restart Home Assistant
+6. Add via Settings → Devices & Services
 
 ### Manual Installation
 
